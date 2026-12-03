@@ -1,0 +1,377 @@
+:root {
+  --navy: #00225B;
+  --gold: #CBA052;
+  --paper: #f4f0e6;
+  --white: #ffffff;
+  --ink: #1a2332;
+  --muted: #9aa6b8;
+  --muted-ink: #5c6778;
+  --rule: rgba(203, 160, 82, 0.28);
+  --rule-soft: rgba(0, 34, 91, 0.12);
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --max: 40rem;
+  --label: 1.05rem;
+  --label-track: 0.16em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18rem;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.18em;
+}
+
+.site-header a,
+.site-footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+main :focus-visible {
+  outline-color: var(--navy);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--navy);
+  color: var(--paper);
+  padding: 0.6rem 0.9rem;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.mast {
+  --logo-h: 88px;
+  /* Visible mark starts 7.6% into the logo file, and the file is 1000×443. */
+  --logo-inset: calc(var(--logo-h) * 0.1716);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--navy);
+}
+
+.site-header {
+  position: relative;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.55rem 3.25rem 0.8rem;
+  background: var(--navy);
+  border-bottom: 1px solid var(--gold);
+}
+
+.logo {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo a:hover,
+.logo a:focus-visible {
+  text-decoration: none;
+}
+
+.logo-lockup {
+  display: block;
+  line-height: 0;
+}
+
+.logo-lockup img {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+}
+
+.logo-helmet {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 10px);
+  z-index: 20;
+  width: 132px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition-delay: 0s;
+  line-height: 0;
+  border: 1px solid var(--gold);
+  background: var(--navy);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.logo-helmet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover .logo-helmet,
+  .logo:focus-within .logo-helmet {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 3.3s;
+  }
+}
+
+.nav {
+  display: none;
+  position: absolute;
+  right: 3.25rem;
+  top: calc(100% - 0.15rem);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+  min-width: 11rem;
+  padding: 1rem 1.15rem;
+  background: var(--navy);
+  border: 1px solid var(--gold);
+}
+
+.nav a {
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: var(--label-track);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"],
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--paper);
+}
+
+.nav.is-open {
+  display: flex;
+}
+
+.nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--gold);
+}
+
+.nav-toggle[aria-expanded="true"] {
+  border-color: var(--gold);
+}
+
+.nav-bars,
+.nav-bars::before,
+.nav-bars::after {
+  display: block;
+  width: 1.05rem;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.nav-bars {
+  position: relative;
+}
+
+.nav-bars::before,
+.nav-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-bars::before {
+  top: -5px;
+}
+
+.nav-bars::after {
+  top: 5px;
+}
+
+main {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.section {
+  padding: 4.5rem 2rem;
+  border-top: 1px solid var(--gold);
+}
+
+.hero {
+  padding: 0.95rem 3.25rem 1.85rem calc(3.25rem + var(--logo-inset));
+  background: var(--navy);
+}
+
+.hero-inner {
+  max-width: none;
+  margin: 0;
+  width: 100%;
+}
+
+.hero .lead {
+  max-width: 46rem;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+
+.principles {
+  margin: 0.8rem 0 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.section-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.section h2 {
+  margin: 0 0 1.4rem;
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.section h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.role {
+  margin: 0 0 1.2rem;
+  color: var(--muted-ink);
+}
+
+.prose .lead {
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.process-steps {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-steps li {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--gold);
+}
+
+.process-steps strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+}
+
+.contact-block {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.contact-block a {
+  color: var(--navy);
+}
+
+.site-footer {
+  padding: 2.2rem 2rem 3rem;
+  background: var(--navy);
+  border-top: 1px solid var(--gold);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.site-footer .section-inner {
+  max-width: var(--max);
+}
+
+.site-footer p + p {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 980px) {
+  .mast {
+    --logo-h: 70px;
+  }
+
+  .site-header {
+    padding: 1.15rem 1.5rem 0.65rem;
+  }
+
+  .nav {
+    right: 1.5rem;
+  }
+
+  .hero {
+    padding: 0.85rem 1.5rem 1.5rem calc(1.5rem + var(--logo-inset));
+  }
+
+  .hero .lead {
+    font-size: 1.05rem;
+  }
+}
